@@ -1,0 +1,13 @@
+{
+  "mode": "testops",
+  "debug": true,
+  "testops": {
+    "api": {
+      "token": "YOUR_QASEIO_NEWMAN_TOKEN"
+    },
+    "project": "YOUR_QASEIO_PROJECT_ID",
+    "run": {
+      "complete": true
+    }
+  }
+}

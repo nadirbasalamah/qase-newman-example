@@ -1,0 +1,215 @@
+{
+	"info": {
+		"_postman_id": "17815e93-f35c-4a33-823e-895dac11bd48",
+		"name": "Reqres API Testing",
+		"description": "## About this project\n\nThis is the sample request for REST API testing with Postman. This project uses [reqres.in](https://reqres.in/) as a sample.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5781191"
+	},
+	"item": [
+		{
+			"name": "Get all users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//qase: 1",
+							"pm.test(\"Response status code should have 200 value\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"//qase: 1",
+							"pm.test(\"Response header should have application/json value\", () => {",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).equals(\"application/json; charset=utf-8\");",
+							"});",
+							"",
+							"//qase: 1",
+							"pm.test(\"Response should have required fields\", () => {",
+							"    const responseJson = pm.response.json();",
+							"    ",
+							"    pm.expect(responseJson.page).is.exist.and.to.be.a(\"number\");",
+							"    pm.expect(responseJson.page).greaterThan(0);",
+							"",
+							"    pm.expect(responseJson.per_page).is.exist.and.to.be.a(\"number\");",
+							"    pm.expect(responseJson.per_page).greaterThan(0);",
+							"",
+							"    pm.expect(responseJson.total).is.exist.and.to.be.a(\"number\");",
+							"    pm.expect(responseJson.total).greaterThan(0);",
+							"",
+							"    pm.expect(responseJson.total_pages).is.exist.and.to.be.a(\"number\");",
+							"    pm.expect(responseJson.total_pages).greaterThan(0);",
+							"",
+							"    pm.expect(responseJson.data).is.exist.and.to.be.an(\"array\");",
+							"    pm.expect(responseJson.data).has.length.at.least(1);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/users",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create new user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//qase: 2",
+							"pm.test(\"Response status code should have 201 value\", () => {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"//qase: 2",
+							"pm.test(\"Response header should have application/json\", () => {",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).equals(\"application/json; charset=utf-8\");",
+							"});",
+							"",
+							"//qase: 2",
+							"pm.test(\"Response should have required fields\", () => {",
+							"   const responseData = pm.response.json();",
+							"",
+							"   const requestData = JSON.parse(pm.request.toJSON().body.raw);",
+							"   ",
+							"   pm.expect(responseData.name).is.exist.and.to.be.a(\"string\");",
+							"   pm.expect(responseData.name).has.length.at.least(1);",
+							"   pm.expect(responseData.name).equals(requestData.name);",
+							"",
+							"   pm.expect(responseData.job).is.exist.and.to.be.a(\"string\");",
+							"   pm.expect(responseData.job).has.length.at.least(1);",
+							"   pm.expect(responseData.job).equals(requestData.job);",
+							"",
+							"   pm.expect(responseData.id).is.exist.and.to.be.a(\"string\");",
+							"   pm.expect(responseData.id).has.length.at.least(1);",
+							"   pm.expect(parseInt(responseData.id)).greaterThan(0);",
+							"",
+							"   pm.expect(responseData.createdAt).is.exist.and.to.be.a(\"string\");",
+							"   pm.expect(responseData.createdAt).has.length.at.least(1);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// // Function to generate a random email\r",
+							"// function generateRandomEmail() {\r",
+							"//      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';\r",
+							"//     let email = '';\r",
+							"    \r",
+							"//     // Generate random local part (before @)\r",
+							"//     for (let i = 0; i < 10; i++) {\r",
+							"//         email += chars.charAt(Math.floor(Math.random() * chars.length));\r",
+							"//     }\r",
+							"\r",
+							"//     email += '@';\r",
+							"\r",
+							"//     // Generate random domain name (after @)\r",
+							"//     for (let i = 0; i < 5; i++) {\r",
+							"//         email += chars.charAt(Math.floor(Math.random() * chars.length));\r",
+							"//     }\r",
+							"\r",
+							"//     email += '.com';\r",
+							"\r",
+							"//     return email;\r",
+							"// }\r",
+							"\r",
+							"// pm.variables.set(\"randomEmail\", generateRandomEmail());\r",
+							"\r",
+							"// // Retrieve the current request body\r",
+							"// let requestBody = pm.request.body.raw;\r",
+							"\r",
+							"// // Parse the request body to JSON\r",
+							"// let jsonData = JSON.parse(requestBody);\r",
+							"\r",
+							"// // Replace the name field with the random name\r",
+							"// jsonData.name = pm.variables.get(\"randomEmail\");\r",
+							"\r",
+							"// // Set the modified body as the new request body\r",
+							"// pm.request.body.raw = JSON.stringify(jsonData);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"morpheus\",\n    \"job\": \"leader\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/users",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": "https://reqres.in/api",
+			"type": "string"
+		}
+	]
+}

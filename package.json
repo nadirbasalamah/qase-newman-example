@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-qase": "^2.1.2"
+  }
+}
